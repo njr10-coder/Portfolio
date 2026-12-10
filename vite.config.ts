@@ -1,3 +1,4 @@
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { site } from './src/data.ts'
@@ -18,4 +19,9 @@ export default defineConfig({
           .replaceAll('%SITE_URL%', esc(site.url.replace(/\/+$/, ''))),
     },
   ],
+
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: ['njr.onrender.com'],
+  },
 })
