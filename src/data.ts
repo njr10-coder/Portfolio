@@ -20,9 +20,9 @@ export const profile = {
   intro:
     "Student and aspiring web developer. I build clean, interactive web interfaces and I'm deeply learning C and Python along the way.",
   links: {
-    github: "https://github.com/njr10-coder",
+    github: "#",
     /** No LinkedIn profile yet, so the LinkedIn row and stamp are hidden */
-    linkedin: "",
+    linkedin: "#",
     email: "njr@gmail.com",
     /** A PDF inside public/. Also replace public/images/resume-page.png */
     resume: assetUrl("resume.pdf"),
@@ -45,7 +45,7 @@ export const signature = {
 
 /** Headings and short sentences across the page. */
 export const copy = {
-  status: "Open to learn",
+  status: "Open for opportunities!",
   headline: "Student today, web developer in the making.",
   /** The featured-work section (browser playground). */
   work: {
@@ -54,7 +54,7 @@ export const copy = {
     titleAccent: "Go play.",
     hint: "Grab them. Throw them. Click one to look inside.",
     /** Text in the little browser address bar */
-    url: "github.com/njr10-coder",
+    url: "projects.dev",
     /** Button inside the preview window */
     openLabel: "Open on GitHub ↗",
   },
@@ -72,7 +72,7 @@ export const copy = {
   skillsHeading: "What I reach for.",
   contactIntro:
     "Everything about me is on this desk. Drag things around, or grab my email and GitHub.",
-  deskNote: "Open to learning opportunities · Web development",
+  deskNote: "Open for learning opportunities · Web development",
   deskNoteSmall: "Ktm, Nepal · Remote friendly",
   photoCaption: "Ktm, Nepal",
   year: "2026",
@@ -91,7 +91,8 @@ export const about = {
     "Keep going deeper: C and Python are my current focus.",
   ],
   /** Set to "" to hide */
-  award: "Legacy Responsive Web Design v8 · freeCodeCamp certified",
+  award: "Legacy Responsive Web Design v8 • freeCodeCamp certified",
+  award: "AI Training • Digital Solution Pvt.Ltd",
 };
 
 /** The code that types itself on the 3D monitor. Keep values short. */
@@ -162,7 +163,7 @@ export const projects = [
     description:
       "A centralized, glassmorphic dashboard offering quick access to popular platforms and AI tools.",
     stack: ["HTML", "CSS", "JavaScript"],
-    repo: "https://github.com/njr10-coder",
+    repo: "#",
     live: "",
     image: assetUrl("images/projects/search-hub.png"),
   },
@@ -172,26 +173,16 @@ export const projects = [
     description:
       "A responsive calculator combining precise JavaScript logic with a modern slate-themed design.",
     stack: ["HTML", "CSS", "JavaScript"],
-    repo: "https://github.com/njr10-coder",
+    repo: "#",
     live: "",
     image: assetUrl("images/projects/calculator.png"),
-  },
-  {
-    title: "Sign-in Page",
-    tag: "UI · Glassmorphism",
-    description:
-      "An interactive, glassmorphic sign-in interface with animated transitions and real-time password validation.",
-    stack: ["HTML", "CSS"],
-    repo: "https://github.com/njr10-coder",
-    live: "",
-    image: assetUrl("images/projects/signin.png"),
   },
   {
     title: "Quiz",
     tag: "App · JavaScript",
     description: "A browser quiz app built with JavaScript.",
     stack: ["HTML", "CSS", "JavaScript"],
-    repo: "https://github.com/njr10-coder",
+    repo: "#",
     live: "",
     image: assetUrl("images/projects/quiz.png"),
   },
@@ -200,7 +191,7 @@ export const projects = [
     tag: "App · Productivity",
     description: "A browser to-do list for keeping track of tasks and marking them off.",
     stack: ["HTML", "CSS", "JavaScript"],
-    repo: "https://github.com/njr10-coder",
+    repo: "#",
     live: "",
     image: assetUrl("images/projects/todolist.png"),
   },
@@ -230,8 +221,8 @@ export const journey = [
 ];
 
 export const moreRepos = [
-  { name: "C Programming", note: "A site with C programs: question, source code and output" },
-  { name: "iloveyou", note: "A fun little HTML/CSS/JS page" },
+  { name: "", note: "" },
+  { name: "", note: "" },
 ];
 
 export const skills = [
