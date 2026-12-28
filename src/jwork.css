@@ -1,0 +1,335 @@
+/* =========================================================================
+   Featured work playground — a faithful port of the work section from
+   joshbutchersites.com (HTML structure, CSS, drag/throw physics, preview
+   modal), scoped under .jwork so the night-desk styles stay untouched.
+   ========================================================================= */
+
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+.jwork {
+  --void: #0A0A0F;
+  --void-2: #101018;
+  --yellow: #FACC15;
+  --green: #22C55E;
+  --red: #EF4444;
+  --green-soft: #22C55E;
+  --white: #F5F3FF;
+  --muted: #8E8CA3;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(250, 204, 21, 0.25);
+  --grad: linear-gradient(120deg, #EF4444 0%, #FACC15 52%, #22C55E 100%);
+  --glow-shadow: 0 0 40px rgba(250, 204, 21, 0.25), 0 0 80px rgba(34, 197, 94, 0.15);
+  --r-card: 24px;
+  --r-thumb: 16px;
+  --font-display: 'Clash Display', 'Inter', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  position: relative;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
+}
+
+/* Josh's stylesheet assumes a universal reset; scope it to this section */
+.jwork, .jwork * { margin: 0; padding: 0; box-sizing: border-box; }
+/* the site styles h1-h3 globally; let Josh's section inherit like his site does */
+.jwork h2, .jwork h3 { font-family: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; text-wrap: wrap; }
+/* the site styles .btn globally; inside this section keep Josh's button look */
+.jwork .btn { background: none; color: inherit; }
+.jwork .btn:hover { transform: none; box-shadow: none; }
+.jwork .btn--primary { background: var(--grad); color: #fff; }
+.jwork .btn--primary:hover { transform: none; box-shadow: 0 0 45px rgba(250, 204, 21, 0.65), 0 0 90px rgba(34, 197, 94, 0.3); }
+
+.jwork ::selection { background: rgba(250, 204, 21, 0.4); color: var(--white); }
+.jwork img { max-width: 100%; display: block; }
+
+/* reveal: visible by default (reduced motion); GSAP fades them in on desktop */
+.jwork .reveal { opacity: 1; }
+
+.jwork .mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.jwork em.grad, .jwork .grad {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.jwork .btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 1.9rem;
+  border-radius: 999px;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: box-shadow 0.35s, background 0.35s, border-color 0.35s, transform 0.2s;
+  will-change: transform;
+}
+.jwork .btn--primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.35);
+}
+.jwork .btn--primary:hover { box-shadow: 0 0 45px rgba(250, 204, 21, 0.65), 0 0 90px rgba(34, 197, 94, 0.3); }
+.jwork .btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+.jwork .btn--ghost:hover { border-color: var(--red); background: rgba(250, 204, 21, 0.08); }
+.jwork .btn--sm { padding: 0.6rem 1.3rem; font-size: 0.85rem; }
+.jwork .btn--lg { padding: 1.1rem 2.4rem; font-size: 1.05rem; }
+.jwork .btn__arrow { transition: transform 0.3s var(--ease-out); }
+.jwork .btn:hover .btn__arrow { transform: translateX(4px); }
+.jwork .btn:active { transform: scale(0.97); }
+.jwork .eyebrow {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem; letter-spacing: 0.25em;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+}
+.jwork .eyebrow__dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 10px var(--yellow);
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+@keyframes dot-pulse { 50% { box-shadow: 0 0 18px var(--red); } }
+.jwork .section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+.jwork .card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.jwork .work {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  max-width: 1400px; margin: 0 auto;
+  text-align: left;
+}
+/* Match the night-desk site's own type and palette for the section copy. */
+.jwork .eyebrow {
+  font-family: var(--font-mono);
+  color: var(--warm);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.jwork .eyebrow__dot { background: var(--red); box-shadow: 0 0 10px rgba(239, 68, 68, .65); }
+.jwork .section-title {
+  font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-align: left;
+  margin-bottom: 20px;
+}
+.jwork .section-title .grad {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  background: none;
+  color: var(--warm);
+  -webkit-text-fill-color: currentColor;
+}
+.jwork .work__hint {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 2.5rem;
+}
+.jwork .browser {
+  border-radius: var(--r-card);
+  border: 1px solid var(--glass-border);
+  background: rgba(16, 16, 24, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glow-shadow);
+  overflow: hidden;
+  text-align: left;
+}
+.jwork .browser__chrome {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.3rem;
+  background: rgba(10, 10, 15, 0.8);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.15);
+}
+.jwork .browser__dots { display: flex; gap: 0.45rem; }
+.jwork .browser__dots span {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: rgba(250, 204, 21, 0.35);
+}
+.jwork .browser__dots span:nth-child(1) { background: #EF4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+.jwork .browser__dots span:nth-child(2) { background: #FACC15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.6); }
+.jwork .browser__dots span:nth-child(3) { background: #22C55E; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+.jwork .browser__url {
+  flex: 1; max-width: 420px;
+  margin: 0 auto;
+  padding: 0.45rem 1.1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+}
+.jwork .browser__spacer { width: 60px; }
+.jwork .browser__viewport {
+  position: relative;
+  height: clamp(420px, 62vh, 640px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(34, 197, 94, 0.15), transparent 60%),
+    radial-gradient(rgba(250, 204, 21, 0.07) 1px, transparent 1px);
+  background-size: auto, 28px 28px;
+  /* the desktop playground at every screen size: a touch on the empty window still
+     scrolls the page, while a finger that lands on a card drags it (see .work-card) */
+  touch-action: pan-y;
+}
+.jwork .work-card {
+  position: absolute;
+  touch-action: none;
+  width: clamp(180px, 22vw, 280px);
+  border-radius: var(--r-thumb);
+  overflow: hidden;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.jwork .work-card:hover, .jwork .work-card:focus-visible {
+  border-color: var(--red);
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.45), 0 14px 50px rgba(0, 0, 0, 0.6);
+  outline: none;
+}
+.jwork .work-card.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 0 50px rgba(250, 204, 21, 0.7), 0 24px 70px rgba(0, 0, 0, 0.7);
+}
+.jwork .work-card img { width: 100%; height: auto; pointer-events: none; }
+.jwork .work-card__chip {
+  position: absolute; bottom: 0.7rem; left: 0.7rem;
+  padding: 0.35rem 0.8rem;
+  background: rgba(10, 10, 15, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  color: var(--white);
+  pointer-events: none;
+}
+.jwork .modal { position: fixed; inset: 0; z-index: 980; }
+.jwork .modal[hidden] { display: none; }
+.jwork .modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(10, 10, 15, 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.jwork .modal.is-open .modal__backdrop { opacity: 1; }
+.jwork .modal__card {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  width: min(680px, 92vw);
+  max-height: 88vh; max-height: 88svh;
+  display: flex; flex-direction: column;
+  background: rgba(16, 16, 24, 0.92);
+  border-radius: 28px;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  box-shadow: var(--glow-shadow), 0 40px 100px rgba(0, 0, 0, 0.7);
+}
+.jwork .modal.is-open .modal__card { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.jwork .modal__close {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(10, 10, 15, 0.7);
+  color: var(--white);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.jwork .modal__close:hover { background: rgba(250, 204, 21, 0.3); box-shadow: 0 0 20px rgba(250, 204, 21, 0.5); }
+.jwork .modal__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.3rem 1.2rem;
+}
+.jwork .modal__head .btn { white-space: nowrap; flex: none; }
+.jwork .modal__head h3 {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 1.5rem;
+}
+.jwork .modal__desc { color: var(--muted); font-size: 0.9rem; }
+.jwork .modal__frame {
+  border-radius: 18px;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  overflow: hidden;
+  flex: 1; min-height: 0;
+}
+.jwork .modal__scroll {
+  height: 100%;
+  max-height: 62vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--yellow) transparent;
+}
+.jwork .modal__scroll::-webkit-scrollbar { width: 6px; }
+.jwork .modal__scroll::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+.jwork .modal__scroll img { width: 100%; }
+
+/* ─────────── RESPONSIVE ───────────
+   The desktop playground (scattered cards + drag/throw physics) is used on every
+   screen size, so there is no carousel fallback. Small screens only get tiny
+   typographic fixes so nothing overflows the browser window. */
+@media (max-width: 768px) {
+  .jwork .browser__url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jwork .browser__chrome { gap: 0.6rem; padding: 0.7rem 0.9rem; }
+  .jwork .browser__spacer { width: 24px; }
+  .jwork .browser__viewport { height: clamp(360px, 58vh, 460px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jwork *, .jwork *::before, .jwork *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
