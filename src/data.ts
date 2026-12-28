@@ -1,3 +1,5 @@
+import { assetUrl } from "./assets";
+
 /* =====================================================================
    YOUR CONTENT LIVES HERE. This is the only source file you need to edit.
    All content below comes from Neymar Jr's own details (Dec 2026).
@@ -23,7 +25,7 @@ export const profile = {
     linkedin: "",
     email: "njr@gmail.com",
     /** A PDF inside public/. Also replace public/images/resume-page.png */
-    resume: "/resume.pdf",
+    resume: assetUrl("resume.pdf"),
   },
 };
 
@@ -162,7 +164,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/njr10-coder",
     live: "",
-    image: "/images/projects/search-hub.png",
+    image: assetUrl("images/projects/search-hub.png"),
   },
   {
     title: "Calculator",
@@ -172,7 +174,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/njr10-coder",
     live: "",
-    image: "/images/projects/calculator.png",
+    image: assetUrl("images/projects/calculator.png"),
   },
   {
     title: "Sign-in Page",
@@ -182,7 +184,7 @@ export const projects = [
     stack: ["HTML", "CSS"],
     repo: "https://github.com/njr10-coder",
     live: "",
-    image: "/images/projects/signin.png",
+    image: assetUrl("images/projects/signin.png"),
   },
   {
     title: "Quiz",
@@ -191,7 +193,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/njr10-coder",
     live: "",
-    image: "/images/projects/quiz.png",
+    image: assetUrl("images/projects/quiz.png"),
   },
   {
     title: "To-Do List App",
@@ -200,7 +202,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/njr10-coder",
     live: "",
-    image: "/images/projects/todolist.png",
+    image: assetUrl("images/projects/todolist.png"),
   },
 ];
 
@@ -237,3 +239,4 @@ export const skills = [
   { group: "Programming", items: ["C", "Python"] },
   { group: "Tools", items: ["Git", "GitHub"] },
 ];
+

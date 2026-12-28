@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { copy, profile } from "../data";
+import { assetUrl } from "../assets";
 import { sig } from "../signature";
 
 type Item = { id: string; x: number; y: number; r: number; z: number };
@@ -127,7 +128,7 @@ export default function ContactDesk({ onOpenResume }: { onOpenResume: () => void
 
       <Draggable item={get("photo")} onMove={move} onFront={front} label={`Photo of ${profile.first}`} className="polaroid">
         <div className="polaroid__img">
-          <img src="/images/profile.webp" alt={profile.name} draggable={false} />
+          <img src={assetUrl("images/profile.webp")} alt={profile.name} draggable={false} />
         </div>
         <span>{copy.photoCaption}</span>
       </Draggable>

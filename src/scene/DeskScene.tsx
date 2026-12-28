@@ -7,11 +7,12 @@ import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLigh
 import { bookCovers, caseStudies, copy, profile, screenCode } from "../data";
 import { resumeFile } from "../derived";
 import { sig } from "../signature";
+import { assetUrl } from "../assets";
 import { PlatformGame } from "./platformGame";
 
 RectAreaLightUniformsLib.init();
 
-const MODEL = "/models/night-desk.glb";
+const MODEL = assetUrl("models/night-desk.glb");
 
 /* ---------- monitor: a code editor that types itself ---------- */
 const CODE: { t: string; c: string }[][] = [
@@ -34,7 +35,7 @@ const SCREEN_H = 1152;
 const SCREEN_K = SCREEN_W / 1280;
 
 /* ---------- the résumé, shown on the monitor as a PDF viewer ---------- */
-const resumeImg = typeof Image !== "undefined" ? Object.assign(new Image(), { src: "/images/resume-page.png" }) : null;
+const resumeImg = typeof Image !== "undefined" ? Object.assign(new Image(), { src: assetUrl("images/resume-page.png") }) : null;
 const PAGE_W = 1240;
 const PAGE_TOP = 118;
 function resumeMaxScroll() {

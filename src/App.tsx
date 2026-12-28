@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { copy, metrics, profile, skills } from "./data";
 import { city, githubHandle, linkedinHandle, resumeFile } from "./derived";
 import { sig } from "./signature";
+import { assetUrl } from "./assets";
 import Roadmap from "./components/Roadmap";
 import About from "./components/About";
 import WorkPlayground from "./components/WorkPlayground";
@@ -510,7 +511,7 @@ export default function App() {
             <button className="btn btn--ghost btn--sm" onClick={closeResumeScreen}>Close ✕</button>
           </div>
           <div className="resume-sheet__page">
-            <img src="/images/resume-page.png" alt={`Résumé of ${profile.name}`} />
+            <img src={assetUrl("images/resume-page.png")} alt={`Résumé of ${profile.name}`} />
           </div>
           <a className="btn resume-sheet__dl" href={profile.links.resume} download={resumeFile}>
             Download PDF ↓

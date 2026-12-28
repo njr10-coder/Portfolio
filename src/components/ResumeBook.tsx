@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { about, bookCovers, caseStudies, copy, experience, journey, metrics, moreRepos, profile, projects, site, skills } from "../data";
 import { githubHandle, linkedinHandle } from "../derived";
 import { sig } from "../signature";
+import { assetUrl } from "../assets";
 
 type Face = { key: string; node: ReactNode; cover?: boolean };
 
@@ -28,7 +29,7 @@ function useFaces(): Face[] {
           <>
             <div className="pg__about">
               <div className="pg__photo">
-                <img src="/images/profile.webp" alt={profile.name} />
+                <img src={assetUrl("images/profile.webp")} alt={profile.name} />
               </div>
               <div>
                 <h4>Hi, I'm {profile.first}.</h4>

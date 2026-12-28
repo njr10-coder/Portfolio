@@ -1,12 +1,12 @@
 /* Locally hosted fonts: no render-blocking Google Fonts request. */
-@font-face { font-family: "Inter"; src: url("/fonts/inter-1.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter-2.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter-3.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter-4.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-700.woff") format("woff"); font-weight: 500 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url("/fonts/caveat-700.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/Portfolio/fonts/inter-1.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/Portfolio/fonts/inter-2.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/Portfolio/fonts/inter-3.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/Portfolio/fonts/inter-4.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/Portfolio/fonts/bricolage-700.woff") format("woff"); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/Portfolio/fonts/instrument-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/Portfolio/fonts/jetbrains-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("/Portfolio/fonts/caveat-700.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
 
 /* Night desk: deep navy room, warm lamp accent, cool screen accent */
 :root {

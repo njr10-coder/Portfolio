@@ -1,4 +1,5 @@
 import { about, copy, profile } from "../data";
+import { assetUrl } from "../assets";
 import "../about.css";
 
 /** Same word-by-word heading as the other sections (animated by App's scroll setup). */
@@ -26,7 +27,7 @@ export default function About() {
       <div className="about">
         <figure className="about__card fade-up">
           <div className="about__photo">
-            <img src="/images/profile.webp" alt={`Photo of ${profile.name}`} loading="lazy" />
+            <img src={assetUrl("images/profile.webp")} alt={`Photo of ${profile.name}`} loading="lazy" />
           </div>
           <figcaption>
             <strong>{profile.name}</strong>
