@@ -29,8 +29,7 @@ export const profile = {
 
 /** Meta tags (browser tab, search results, link previews). */
 export const site = {
-  /** Set this to your live address after publishing, then publish again */
-  url: "",
+  url: "https://njr10-coder.github.io/Portfolio",
   title: "Neymar Jr · Student | Aspiring Web Developer",
   description:
     "Portfolio of Neymar Jr, a student and aspiring web developer in Ktm, Nepal, building clean, interactive web interfaces.",
