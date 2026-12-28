@@ -8,7 +8,7 @@ import { assetUrl } from "./assets";
    ===================================================================== */
 
 export const profile = {
-  name: "Neymar Jr",
+  name: "Neymar Junior.",
   first: "Neymar",
   role: "Student | Aspiring Web Developer",
   stack: ["HTML", "CSS", "JavaScript", "C", "Python"],
@@ -61,7 +61,7 @@ export const copy = {
   /** The about section that sits right after the hero. */
   about: {
     eyebrow: "About",
-    heading: "A little about me.",
+    heading: "A person behind the screen.",
     lead: "Who I am and how I work.",
   },
   projects: {
